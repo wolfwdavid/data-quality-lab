@@ -1,42 +1,61 @@
-# sv
+# Data Quality Lab
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Interactive dashboard for exploring data quality signals, data mixing strategies, and Elo-based model evaluation for post-training datasets. Built with SvelteKit and D3.js.
 
-## Creating a project
+## Features
 
-If you're seeing this, you've probably already done this step. Congrats!
+### Quality Scoring Engine
+- 100 simulated training examples with 8 quality dimensions (perplexity, instruction-following, toxicity, coherence, specificity, formatting, length ratio, self-consistency)
+- Sortable, filterable table with quality distribution histogram
+- Toxicity and contamination flagging with visual indicators
+- Adjustable quality threshold to simulate data curation decisions
 
-```sh
-# create a new project
-npx sv create my-app
-```
+### Data Mixing Optimizer
+- Interactive sliders for 5 data sources: conversation, instruction, safety, code, reasoning
+- Radar chart showing real-time HHH (Helpful, Harmless, Honest) alignment impact
+- Per-metric cards showing how mixing ratios affect downstream model behavior
+- Demonstrates the tradeoffs that post-training teams navigate daily
 
-To recreate this project with the same configuration:
+### Model Evaluation (Elo)
+- Elo rating system for pairwise model comparisons
+- 5 simulated model checkpoints (Base, SFT, RLHF, DPO, scaled RLHF)
+- Animated leaderboard bar chart
+- Per-category breakdown: helpfulness, safety, creativity, consistency
+- Batch simulation (50 matches) for statistical convergence
 
-```sh
-# recreate this project
-npx sv@0.15.0 create --template minimal --no-types --install npm data-quality-lab
-```
+## Tech Stack
 
-## Developing
+- **SvelteKit** (Svelte 5 with runes)
+- **D3.js** for histograms, radar charts, and leaderboard visualizations
+- Deterministic pseudo-random data generation (seeded RNG for reproducibility)
+- Zero API calls — all computations run locally in the browser
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+## Quick Start
 
-```sh
+```bash
+npm install
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
+## Architecture
 
-To create a production version of your app:
-
-```sh
-npm run build
+```
+src/
+  lib/
+    data/examples.js         — Simulated training examples + quality signals
+    components/
+      QualityScorer.svelte   — Filterable quality scoring table + histogram
+      DataMixer.svelte       — Source mixing ratios + HHH radar chart
+      EvalPanel.svelte       — Elo-based model evaluation leaderboard
+  routes/
+    +page.svelte             — Main app with tabbed interface
 ```
 
-You can preview the production build with `npm run preview`.
+## Why This Matters
 
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+The hardest problem in post-training is not the algorithm — it is the data. Which training examples should be used? How do you balance safety data with helpfulness? How do you evaluate whether a new checkpoint is actually better? This project demonstrates understanding of:
+
+- **Data quality signals** — the metrics that separate useful training data from noise
+- **HHH alignment criteria** — Helpful, Harmless, Honest as the guiding principles
+- **Elo-based evaluation** — the standard methodology for comparing language models
+- **Data mixing tradeoffs** — how source ratios determine model behavior
